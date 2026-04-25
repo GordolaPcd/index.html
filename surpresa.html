@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Feliz aniversário</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #1a1a1a, #000000);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  .container {
+    max-width: 400px;
+    margin: auto;
+    background: rgba(255,255,255,0.03);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.05);
+    animation: fadeIn 1.5s ease, subir 1.5s ease;
+  }
+
+  h1 {
+    font-size: 2.2em;
+  }
+
+  p {
+    color: #cccccc;
+  }
+
+  .imagem {
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 20px;
+  }
+
+  button {
+    margin: 8px;
+    padding: 10px 15px;
+    border-radius: 15px;
+    border: none;
+    background: #ffffff10;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  #mensagem {
+    margin-top: 20px;
+    display: none;
+  }
+
+  #fraseDia {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  @keyframes subir {
+    from {transform: translateY(20px);}
+    to {transform: translateY(0);}
+  }
+
+  #stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+  }
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+
+<h1>Feliz aniversário Nega 🎉</h1>
+<p>Eu pensei em várias formas de te dar parabéns...<br>
+mas queria fazer algo que fosse só seu.</p>
+
+<img src="guedes.jpeg" class="imagem" id="foto" style="display:none;">
+
+<button id="btnMusica" onclick="tocar()">Clique aqui...</button>
+
+<div id="mensagem">
+  <p>
+    Não precisa entender nada agora...<br><br>
+    só queria que você soubesse que eu gosto de te ver bem 💛
+  </p>
+</div>
+
+<audio id="musica" src="te-esperando-corte.mp3"></audio>
+
+<!-- CALENDÁRIO -->
+<div id="dias" style="display:none;">
+  <h3>Um pouquinho pra cada dia 💙</h3>
+
+  <button onclick="mostrarDia(1)">Dia 1</button>
+  <button onclick="mostrarDia(2)">Dia 2</button>
+  <button onclick="mostrarDia(3)">Dia 3</button>
+  <button onclick="mostrarDia(4)">Dia 4</button>
+  <button onclick="mostrarDia(5)">Dia 5</button>
+  <button onclick="mostrarDia(6)">Dia 6</button>
+  <button onclick="mostrarDia(7)">Dia 7</button>
+
+  <div id="fraseDia"></div>
+</div>
+
+</div>
+
+<script>
+
+// música fixa
+function tocar() {
+  let musica = document.getElementById("musica");
+
+  musica.volume = 0.1;
+  musica.play();
+
+  // mostra mensagem
+  document.getElementById("mensagem").style.display = "block";
+
+  // mostra imagem
+  document.getElementById("foto").style.display = "block";
+
+  // mostra calendário
+  document.getElementById("dias").style.display = "block";
+
+  // some o botão
+  document.getElementById("btnMusica").style.display = "none";
+  
+}
+
+// FRASES
+function mostrarDia(dia) {
+  
+  const frases = {
+    1: "Todas as manhãs em que me levanto,\no meu primeiro pensamento és tu.",
+    2: "Eu gosto do teu sorriso...\nporque toda vez que ele aparece,\no meu desiste de se esconder.",
+    3: "Seria capaz de ouvir suas histórias \nmalucas por horas...\nentão sempre que precisar conversar \nestarei aqui.",
+    4: "Tu fazes-me tão bem\nque só de pensar eu deixo um \nsorriso escapar.",
+    5: "Há algo em ti que palavras não são \ncapazes de descrever...\nmas todo meu corpo sente ao lhe ver.",
+    6: "E sem querer...\neu ia lhe querendo cada vez mais.",
+    7: "Se eu pudesse te dar alguma coisa...\neu lhe daria a habilidade de te veres \ncom meus olhos.\napenas assim saberias o quão especial és ❤️"
+  };
+
+  let fraseDiv = document.getElementById("fraseDia");
+
+  // limpa antes de tudo
+  fraseDiv.innerHTML = "";
+
+  let texto = document.createElement("p");
+  texto.innerText = frases[dia];
+  fraseDiv.appendChild(texto);
+
+  // DIA 7 ESPECIAL
+  if (dia === 7) {
+
+    document.body.style.boxShadow = "0 0 80px rgba(255,100,100,0.3) inset";
+
+    let musica = document.getElementById("musica");
+    musica.volume = 0.2;
+
+    let extra = document.createElement("p");
+    extra.innerText = "Tudo isso não chega nem perto do que você realmente merece.";
+    extra.style.marginTop = "20px";
+    extra.style.color = "#ffb6c1";
+
+    fraseDiv.appendChild(extra);
+  }
+
+  // CONTINUA AMANHÃ (EM TODOS OS DIAS)
+  setTimeout(() => {
+    let continua = document.createElement("p");
+    continua.innerText = "continua amanhã...";
+    continua.style.marginTop = "15px";
+    continua.style.color = "#888";
+    continua.style.fontSize = "14px";
+    continua.style.opacity = "0";
+    continua.style.transition = "2s";
+
+    fraseDiv.appendChild(continua);
+
+    setTimeout(() => {
+      continua.style.opacity = "1";
+    }, 100);
+
+ }, 2000);
+}
+
+// ESTRELAS
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 100; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2
+  });
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "white";
+
+  stars.forEach(s => {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
